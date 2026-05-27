@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Freaky Friday 😏</title>
+<title>Freaky Sunday 😏</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
@@ -11,6 +11,7 @@
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
 <style>
+
 *{
     margin:0;
     padding:0;
@@ -30,7 +31,8 @@ body{
     position:relative;
 }
 
-/* Floating hearts */
+/* Floating Hearts */
+
 .heart{
     position:absolute;
     color:rgba(255,255,255,0.7);
@@ -39,18 +41,23 @@ body{
 }
 
 @keyframes floatUp{
+
     0%{
         transform:translateY(100vh) scale(0.5);
         opacity:0;
     }
+
     20%{
         opacity:1;
     }
+
     100%{
         transform:translateY(-120vh) scale(1.5);
         opacity:0;
     }
 }
+
+/* Main Container */
 
 .container{
     z-index:5;
@@ -66,10 +73,21 @@ h1{
 }
 
 @keyframes pulse{
-    0%{transform:scale(1);}
-    50%{transform:scale(1.03);}
-    100%{transform:scale(1);}
+
+    0%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.03);
+    }
+
+    100%{
+        transform:scale(1);
+    }
 }
+
+/* Buttons */
 
 .buttons{
     position:relative;
@@ -108,6 +126,8 @@ button:hover{
     display:none;
 }
 
+/* GIFS */
+
 .gif-row{
     display:flex;
     justify-content:center;
@@ -122,7 +142,8 @@ button:hover{
     box-shadow:0 0 25px rgba(255,255,255,0.3);
 }
 
-/* Loading screen */
+/* Loading Screen */
+
 #loadingScreen{
     position:fixed;
     inset:0;
@@ -154,6 +175,7 @@ button:hover{
 }
 
 @keyframes load{
+
     to{
         width:100%;
     }
@@ -164,25 +186,35 @@ button:hover{
 }
 
 @keyframes blink{
-    50%{opacity:0.5;}
+
+    50%{
+        opacity:0.5;
+    }
 }
+
+/* Final Page Animation */
 
 #messagePage{
     animation:fadeIn 1s;
 }
 
 @keyframes fadeIn{
+
     from{
         opacity:0;
         transform:scale(0.8);
     }
+
     to{
         opacity:1;
         transform:scale(1);
     }
 }
 
+/* Mobile */
+
 @media(max-width:768px){
+
     h1{
         font-size:2rem;
     }
@@ -191,24 +223,31 @@ button:hover{
         width:130px;
     }
 }
+
 </style>
 </head>
 
 <body>
 
-<!-- Background Music -->
+<!-- Romantic Music -->
+
 <audio id="bgMusic" loop>
     <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
 </audio>
 
-<!-- Star Wars Click Sound -->
+<!-- Star Wars Sound -->
+
 <audio id="clickSound">
     <source src="https://www.myinstants.com/media/sounds/lightsaber.mp3" type="audio/mp3">
 </audio>
 
-<!-- Sexy/Funny Loading Screen -->
+<!-- Loading Screen -->
+
 <div id="loadingScreen">
-    <div class="loading-text">Preparing Freaky Friday 😏🔥</div>
+
+    <div class="loading-text">
+        Preparing Freaky Sunday 😏🔥
+    </div>
 
     <div class="loader">
         <div class="loader-fill"></div>
@@ -217,27 +256,40 @@ button:hover{
     <p style="margin-top:20px;font-size:1rem;">
         Scanning romantic levels...
     </p>
+
 </div>
 
-<!-- Main Question -->
+<!-- Question Page -->
+
 <div class="container hidden" id="questionPage">
 
-    <h1>Do you wanna get freaky on Friday? 😏</h1>
+    <h1>
+        Do you wanna get freaky on Sunday? 😏
+    </h1>
 
-    <!-- Dancing hearts gif -->
+    <!-- Main GIF -->
+
     <img
-    src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif"
+    src="https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif"
     width="250"
     style="border-radius:20px;box-shadow:0 0 25px rgba(255,255,255,0.4);">
 
     <div class="buttons">
-        <button id="yesBtn">YES 😈</button>
-        <button id="noBtn">NO 🙄</button>
+
+        <button id="yesBtn">
+            YES 😈
+        </button>
+
+        <button id="noBtn">
+            NO 🙄
+        </button>
+
     </div>
 
 </div>
 
 <!-- Final Page -->
+
 <div class="container hidden" id="messagePage">
 
     <h1>
@@ -248,11 +300,11 @@ button:hover{
 
     <div class="gif-row">
 
-        <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif">
+        <img src="https://media.giphy.com/media/ASd0Ukj0y3qMM/giphy.gif">
 
-        <img src="https://media.giphy.com/media/ICOgUNjpvO0PC/giphy.gif">
+        <img src="https://media.giphy.com/media/VbnUQpnihPSIgIXuZv/giphy.gif">
 
-        <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+        <img src="https://media.giphy.com/media/3oEjI6SIIHBdRxXI40/giphy.gif">
 
     </div>
 
@@ -260,31 +312,44 @@ button:hover{
 
 <script>
 
+/* Elements */
+
 const loadingScreen = document.getElementById("loadingScreen");
+
 const questionPage = document.getElementById("questionPage");
+
 const messagePage = document.getElementById("messagePage");
 
 const yesBtn = document.getElementById("yesBtn");
+
 const noBtn = document.getElementById("noBtn");
 
 const clickSound = document.getElementById("clickSound");
+
 const bgMusic = document.getElementById("bgMusic");
 
-/* Start site after fake loading */
+/* Loading Screen */
+
 setTimeout(() => {
+
     loadingScreen.style.opacity = "0";
 
     setTimeout(() => {
+
         loadingScreen.style.display = "none";
+
         questionPage.classList.remove("hidden");
 
         bgMusic.volume = 0.4;
+
         bgMusic.play().catch(()=>{});
+
     },1000);
 
 },4500);
 
-/* Floating hearts */
+/* Floating Hearts */
+
 for(let i=0;i<40;i++){
 
     const heart = document.createElement("div");
@@ -304,16 +369,20 @@ for(let i=0;i<40;i++){
     document.body.appendChild(heart);
 }
 
-/* Move NO button */
+/* Move NO Button */
+
 function moveButton(){
 
     const maxX = window.innerWidth - 150;
+
     const maxY = window.innerHeight - 120;
 
     const randomX = Math.random()*maxX;
+
     const randomY = Math.random()*maxY;
 
     noBtn.style.left = randomX + "px";
+
     noBtn.style.top = randomY + "px";
 }
 
@@ -324,10 +393,13 @@ noBtn.addEventListener("click",()=>{
     clickSound.play();
 
     noBtn.innerHTML = "YES 😳";
+
     noBtn.style.background="#2ecc71";
 
     setTimeout(showFinalPage,700);
 });
+
+/* YES Button */
 
 yesBtn.addEventListener("click",()=>{
 
@@ -336,7 +408,8 @@ yesBtn.addEventListener("click",()=>{
     showFinalPage();
 });
 
-/* Final page */
+/* Final Page */
+
 function showFinalPage(){
 
     questionPage.classList.add("hidden");
